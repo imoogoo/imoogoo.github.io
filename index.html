@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sisal Rope Calculator for Cat Scratching Posts | iMooGoo</title>
+  <meta name="description" content="Measure a round cat scratching post and estimate rope in feet or meters. Compare 6 mm, 1/4 inch and 3/8 inch rope, add extra for ends and print a worksheet.">
+  <link rel="canonical" href="https://imoogoo.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://imoogoo.github.io/">
+  <meta property="og:title" content="How much rope does a cat scratching post need?">
+  <meta property="og:description" content="Free sisal rope calculator with worked examples and printable measuring sheets from iMooGoo.">
+  <meta property="og:image" content="https://imoogoo.github.io/rope-reference.png">
+  <meta property="og:image:alt" content="A 4 inch round post with a 24 inch wrap takes about 113.1 feet of 6 mm rope before extra.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#fbf8f2">
+  <link rel="icon" href="brand-mark.png">
+  <link rel="stylesheet" href="measure.css">
+  <script src="measure.js" defer></script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"Sisal Rope Calculator for Cat Scratching Posts","url":"https://imoogoo.github.io/","image":"https://imoogoo.github.io/rope-reference.png","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en-US","isAccessibleForFree":true,"description":"Estimate the length of one layer of rope on a round post in feet and meters using the bare diameter or circumference, wrap height and rope thickness.","author":{"@type":"Organization","name":"iMooGoo","url":"https://imoogoo.com/"}}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to calculator</a>
+  <header class="shell">
+    <div class="brand"><img src="brand-mark.png" width="48" height="48" alt="">iMooGoo</div>
+    <nav aria-label="On this page"><a href="#method">How it works</a><a href="#sheets">Worksheets</a></nav>
+  </header>
+  <main id="main" class="shell">
+    <div class="intro">
+      <p class="eyebrow">Cat home notes &nbsp; / &nbsp; Repair</p>
+      <h1>Sisal rope calculator</h1>
+      <p>How much rope will it take to rewrap your cat’s scratching post? Measure the bare post and the section you want to cover. This estimate is for one snug layer on a round post.</p>
+    </div>
+    <noscript><p class="note">For an interactive estimate, enable JavaScript. The formula, examples and printable sheets below also work without it.</p></noscript>
+    <section id="calculator" class="station" aria-label="Calculate rope length" hidden>
+      <form id="inputs" novalidate autocomplete="off">
+        <div class="top">
+          <h2>Your post</h2>
+          <fieldset class="switch">
+            <legend class="sr">Post units</legend>
+            <label><input type="radio" name="units" value="in" checked><span>Inches</span></label>
+            <label><input type="radio" name="units" value="cm"><span>cm</span></label>
+          </fieldset>
+        </div>
+        <div class="grid">
+          <div>
+            <label for="how">Measure by</label>
+            <select id="how"><option value="across">Diameter</option><option value="around">Circumference</option></select>
+          </div>
+          <div>
+            <label for="width" id="width-label">Bare diameter</label>
+            <div class="value"><input type="number" id="width" value="4" min="0.000001" step="any" required inputmode="decimal" aria-describedby="width-tip unit-width"><span id="unit-width">in</span></div>
+          </div>
+          <p class="hint span" id="width-tip">Measure straight across the center with the old rope removed.</p>
+          <div>
+            <label for="height">Height to cover</label>
+            <div class="value"><input type="number" id="height" min="0.000001" step="any" value="24" required inputmode="decimal" aria-describedby="unit-height"><span id="unit-height">in</span></div>
+          </div>
+          <div>
+            <label for="rope">Rope thickness</label>
+            <select id="rope">
+              <option value="6">6 mm</option><option value="6.35">¼ in (6.35 mm)</option>
+              <option value="8">8 mm</option><option value="9.525">⅜ in (9.525 mm)</option>
+              <option value="10">10 mm</option><option value="other">Other size</option>
+            </select>
+          </div>
+          <div class="span" id="other-wrap" hidden>
+            <label for="other">Custom rope thickness</label>
+            <div class="value"><input type="number" id="other" min="0.1" max="100" step="any" inputmode="decimal" aria-describedby="unit-other" disabled><span id="unit-other">mm</span></div>
+          </div>
+          <div>
+            <label for="pieces">Identical posts</label>
+            <input id="pieces" type="number" value="1" min="1" max="100" step="1" inputmode="numeric" required>
+          </div>
+          <div>
+            <label for="extra">Extra for ends</label>
+            <select id="extra"><option value="0">None</option><option value="5">5%</option><option value="10">10%</option><option value="15">15%</option><option value="20">20%</option></select>
+          </div>
+        </div>
+        <div class="actions"><button type="submit">See estimate <span aria-hidden="true">↘</span></button><button type="reset">Reset</button></div>
+      </form>
+      <section class="result" id="estimate" tabindex="-1" aria-labelledby="out-title">
+        <div class="visual">
+          <div id="totals" aria-live="polite" aria-atomic="true">
+            <h2 class="eyebrow" id="out-title">Estimated length</h2>
+            <div id="numbers">
+              <div id="main-value">113.1 ft</div>
+              <div id="alt-value">34.5 m</div>
+              <p id="post-count">1 post · no extra</p>
+            </div>
+            <p id="error" hidden></p>
+          </div>
+          <svg class="sketch" aria-hidden="true" viewBox="0 0 204 234" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="twist" patternUnits="userSpaceOnUse" width="10" height="8">
+                <path fill="#d6965c" d="M0 0H10V8H0Z"/><path fill="none" stroke="#ffe5bb" stroke-width="2.2" d="M-1 7L6 0M9 7L16 0"/>
+                <path stroke="#9a542f" stroke-width="2" d="M0 7.5H10"/>
+              </pattern>
+            </defs>
+            <ellipse cx="93" cy="215" fill="#0c2925" rx="76" ry="10"/>
+            <rect x="20" y="190" width="146" height="24" rx="7" fill="#ba7248"/>
+            <rect x="20" y="187" width="146" height="17" rx="7" fill="#f5c38b"/>
+            <path fill="#e5c29e" d="M53 48H133V193H53Z"/><path fill="#c99f76" d="M115 49H133V193H115Z"/>
+            <ellipse cx="93" cy="48" rx="40" ry="10" fill="#ffe7c7"/><ellipse cx="93" cy="48" rx="31" ry="6" fill="#a27657"/>
+            <rect x="47" y="105" width="92" height="88" rx="5" fill="url(#twist)" stroke="#965c3d"/>
+            <path d="M48 189C40 188 34 176 27 183C22 189 15 200 4 193" fill="none" stroke="#dda266" stroke-width="6" stroke-linecap="round"/>
+            <g stroke="#ffd59e" fill="none" stroke-width="1.5">
+              <path id="cross" d="M53 28H133M53 23V33M133 23V33"/>
+              <ellipse id="around" cx="93" cy="69" rx="48" ry="13" stroke-dasharray="5 2" opacity="0"/>
+              <path d="M159 48V192M154 48H164M154 192H164"/>
+            </g>
+            <g fill="#fff6dc" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="bold">
+              <text x="93" y="19" id="symbol">D</text><text x="174" y="122">H</text>
+            </g>
+          </svg>
+        </div>
+        <div id="breakdown">
+          <dl>
+            <div><dt>Turns per post</dt><dd id="turns">102</dd></div>
+            <div><dt>One post before extra</dt><dd id="base">113.1 ft</dd></div>
+            <div><dt>Extra across all posts</dt><dd id="added">0 ft</dd></div>
+          </dl>
+          <p>Check a few turns before cutting. Rope compression, tension and ties can change the actual length.</p>
+        </div>
+        <button type="button" id="print">Print measurement</button>
+      </section>
+    </section>
+    <section class="paper-note" aria-label="Calculation details">
+      <h2>For your next post</h2>
+      <p>Use millimeters. Divide the wrap height by the rope thickness and round up to whole turns. Each turn is about π × (bare diameter + rope thickness) long. Multiply by the number of posts and add your planned extra.</p>
+      <p>Recalculate at <a href="https://imoogoo.github.io/">imoogoo.github.io</a> &nbsp; / &nbsp; <a href="https://imoogoo.com/blogs/the-cozy-paw-journal/sisal-vs-cardboard-cat-scratchers">Sisal care and replacement guide</a></p>
+    </section>
+    <section id="method" class="reading" aria-labelledby="formula">
+      <div>
+        <p class="eyebrow">The method</p>
+        <h2 id="formula">Follow the rope’s center</h2>
+        <p>For a bare post <strong>4 inches</strong> across with <strong>24 inches</strong> to cover, 6 mm rope takes about <strong>102 turns</strong> or <strong>113.1 ft (34.5 m)</strong>. Adding 10% for the ends brings it to about 124.4 ft (37.9 m).</p>
+        <ol>
+          <li>Convert to millimeters. Multiply inches by 25.4 or centimeters by 10. If you measured around the post, divide that circumference by π for its diameter <i>D</i>.</li>
+          <li>Divide the wrap height <i>H</i> by the rope thickness <i>t</i>. Round up to a whole number of turns.</li>
+          <li>The center of the rope sits half a rope thickness outside the post on each side. Multiply the turns by <strong>π × (D + t)</strong> to estimate the length in millimeters.</li>
+          <li>Multiply by the number of identical posts and apply your chosen extra once. Divide by 304.8 for feet or by 1,000 for meters.</li>
+        </ol>
+        <p class="small">This approximation treats turns as level circles. For a square or tapered post, measure a sample wrap instead. Estimate different sections separately.</p>
+      </div>
+      <div class="comparison">
+        <p class="eyebrow">Worked example</p>
+        <h2>6 mm or ¼ inch?</h2>
+        <p>One quarter inch is 6.35 mm. The extra 0.35 mm changes how many turns cover the same height.</p>
+        <table>
+          <caption>One round post, 4 in diameter, 24 in wrap, no extra</caption>
+          <thead><tr><th scope="col">Rope</th><th scope="col">Turns</th><th scope="col">Feet</th><th scope="col">Meters</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">6 mm</th><td>102</td><td>113.1</td><td>34.5</td></tr>
+            <tr><th scope="row">¼ in</th><td>96</td><td>106.8</td><td>32.6</td></tr>
+            <tr><th scope="row">⅜ in</th><td>64</td><td>73.3</td><td>22.3</td></tr>
+          </tbody>
+        </table>
+        <p class="small">For a closer estimate with an irregular rope, measure the height and length used by ten tight turns. Divide rope used by height covered, then multiply by the full wrap height in the same units.</p>
+      </div>
+    </section>
+    <section id="sheets" aria-labelledby="downloads">
+      <p class="eyebrow">Print or fill in</p>
+      <h2 id="downloads">Take a worksheet with you</h2>
+      <div class="papers">
+        <div><a class="file" href="output/pdf/sisal-rope-worksheet.pdf">Sisal rope worksheet <span>PDF ↓</span></a>
+          <p>Write down the post dimensions, follow the formula and compare four wrap estimates.</p>
+          <a href="https://imoogoo.com/blogs/the-cozy-paw-journal/sisal-vs-cardboard-cat-scratchers">Compare sisal and cardboard scratchers</a></div>
+        <div><a class="file" href="output/pdf/sofa-side-fit-sheet.pdf">Sofa-side fit sheet <span>PDF ↓</span></a>
+          <p>Mark a scratcher’s full footprint and check the walkway, sofa arm and room for a stretch.</p>
+          <a href="https://imoogoo.com/blogs/the-cozy-paw-journal/sofa-side-table-with-cat-scratcher">Read the sofa-side placement guide</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="shell"><span>By <a href="https://imoogoo.com/">iMooGoo</a> &nbsp; / &nbsp; December 2026</span><span>Calculations stay in your browser.</span></footer>
+</body>
+</html>
